@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="start-screen" class="screen active">
+            <h1>AI Knowledge Challenge</h1>
+            <p>Choose any subject, skill, or interest to test your knowledge.</p>
+            
+            <div class="input-group">
+                <input type="text" id="quiz-topic" placeholder="e.g., Java, Python Basics, European History, Space Science">
+            </div>
+
+            <button id="start-btn" class="btn">Generate AI Quiz</button>
+            <p id="mode-status" style="margin-top: 15px; font-size: 0.85rem; color: #888; text-align: center;"></p>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <span id="progress">Question 1 of 10</span>
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+            </div>
+            
+            <div id="question-container">
+                </div>
+
+            <div class="quiz-footer">
+                <button id="prev-btn" class="btn btn-secondary hidden">Previous</button>
+                <button id="action-btn" class="btn">Next Question</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2>Quiz Completed!</h2>
+            <div class="score-box">
+                <span id="final-score">0</span> / <span id="total-score">10</span>
+            </div>
+            <p id="feedback-text">Great effort!</p>
+            <button id="restart-btn" class="btn">Try Another Topic</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

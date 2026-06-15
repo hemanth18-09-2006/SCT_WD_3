@@ -1,0 +1,222 @@
+:root {
+    --primary-color: #4a00e0;
+    --secondary-color: #8e2de2;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --correct-color: #2ec4b6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.quiz-container {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    text-align: center; /* Centers inline components like buttons on start/result screens */
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+h1, h2 {
+    color: #222;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+p {
+    color: #666;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+#quiz-topic {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 2px solid #ced4da;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: left; /* Keeps input text clean and left-aligned */
+}
+
+#quiz-topic:focus {
+    border-color: var(--primary-color);
+}
+
+/* Progress Bar */
+.quiz-header {
+    margin-bottom: 25px;
+    text-align: left; /* Keeps progress counter left-aligned */
+}
+
+#progress {
+    font-size: 0.9rem;
+    color: #777;
+    font-weight: bold;
+}
+
+.progress-bar {
+    background: #e0e0e0;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    background: var(--correct-color);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* Questions */
+.question-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    line-height: 1.4;
+    text-align: left; /* Left aligns quiz questions for better readability */
+}
+
+.options-list {
+    list-style: none;
+    text-align: left; /* Left aligns choice lists */
+}
+
+.option-item {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.option-item:hover {
+    background: #f1f3f5;
+    border-color: #ced4da;
+}
+
+.option-item label {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+}
+
+.option-item input {
+    margin-right: 12px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Buttons and Navigation Footers */
+.quiz-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.btn {
+    display: inline-block;
+    min-width: 200px;
+    width: auto;
+    margin: 0 auto;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+/* Forces buttons to expand evenly side-by-side ONLY inside the quiz question screen */
+.quiz-footer .btn {
+    flex: 1;
+}
+
+.btn:hover {
+    background: var(--secondary-color);
+}
+
+.btn-secondary {
+    background: #6c757d;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Correct green state highlight for submission */
+.btn-submit {
+    background: var(--correct-color);
+}
+
+.btn-submit:hover {
+    background: #25a195;
+}
+
+.btn:disabled {
+    background: #a5a5a5;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Score Summary */
+.score-box {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 20px 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
